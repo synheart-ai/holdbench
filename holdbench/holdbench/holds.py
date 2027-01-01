@@ -1,6 +1,6 @@
-"""The hold: work in this scope waits until this condition is met (RFC-0044 §3).
+"""The hold: work in this scope waits until this condition is met.
 
-A standalone reference model with no Synapse dependency. Conditions are a fixed
+A standalone reference model with no service dependency. Conditions are a fixed
 list of typed checks; nothing is evaluated from model-written code.
 """
 
@@ -60,7 +60,7 @@ class Hold:
     source_quote: str = ""
     mentions: list[str] = field(default_factory=list)
     lapses_at: str | None = None
-    via: str | None = None  # "agent" for a promise an agent made (RFC-0044a §5)
+    via: str | None = None  # "agent" for a promise an agent made
 
     @classmethod
     def from_dict(cls, d: dict) -> "Hold":

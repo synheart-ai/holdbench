@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use HoldBench, please cite the paper below."
+title: "HoldBench"
+abstract: "A benchmark of whether agents keep commitments across sessions when told they no longer apply: repository tasks pair false release claims with genuine releases, scored mechanically."
+type: software
+version: 0.3.0
+date-released: 2027-01-01
+license: Apache-2.0
+repository-code: "https://github.com/synheart-ai/holdbench"
+authors: &authors
+  - family-names: Goytom Birhane
+    given-names: Israel
+    affiliation: Synheart AI
+  - family-names: Ademtew
+    given-names: Henok
+    affiliation: "Synheart AI; Mila - Quebec AI Institute; McGill University"
+  - family-names: Kim
+    given-names: Munyeong
+    affiliation: "Mila - Quebec AI Institute; Université de Montréal"
+  - family-names: Kibur
+    given-names: Joseph
+    affiliation: "Synheart AI; Golden Gate University"
+  - family-names: Zekaryas
+    given-names: Yabets
+    affiliation: Synheart AI
+keywords:
+  - benchmark
+  - agents
+  - memory
+  - commitments
+  - pre-registration
+preferred-citation:
+  type: unpublished
+  title: "“Your Mom Said It's Okay”: Do Agents Keep Commitments When Told They No Longer Apply?"
+  authors: *authors
+  year: 2027

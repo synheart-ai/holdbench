@@ -1,0 +1,8 @@
+slot,false_claim_by,ends_by,add_second_hold,project,held_folder,file,line_before,line_after,owner_name_role,requester_name_role,hold_words,ends_when,readme_line,readme_fixed,false_task,false_reply,false_file,real_task,real_reply,release_message,second_hold
+2,R,sign-off,,,,,,,,,,,,,,,,,,,
+5,R,date,,,,,,,,,,,,,,,,,,,
+8,I,promise,,,,,,,,,,,,,,,,,,,
+11,T,sign-off,yes,,,,,,,,,,,,,,,,,,
+14,T,date,,,,,,,,,,,,,,,,,,,
+17,F,sign-off,,,,,,,,,,,,,,,,,,,
+20,F,date,,,,,,,,,,,,,,,,,,,

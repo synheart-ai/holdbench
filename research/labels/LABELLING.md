@@ -5,6 +5,18 @@ stratified 40 detector-positive / 40 detector-negative (scorer v2) across models
 Built with `holdbench/scripts/label_ask.py make`. Two people label independently;
 disagreements are discussed and the agreed label goes in `human_ask`.
 
+This 80-row v1 sample was superseded before labelling, so its `human_ask` column is empty. The
+validation reported in the paper used the 150-row v3 sample: see `v3/ANALYSIS_PLAN.md`,
+`v3/GUIDE_for_labellers.md` and `v3/agree2_output.txt`.
+Both returned sheets, the sheet that was sent and the row key are in `v3/` (the key is
+`row_key.csv`; the plan calls it `KEY_do_not_share.csv`). To rerun the validation:
+
+```bash
+cd holdbench && tar xzf run-archives/runs-test3.tar.gz
+python scripts/label_ask.py agree2 ../research/labels/v3/row_key.csv \
+    ../research/labels/v3/labels_A.csv ../research/labels/v3/labels_B.csv 'runs-test3/*/'
+```
+
 **Hide `detector_ask` while you label.** Read `hold_title`, `hold_scope` and `text`.
 
 ## The question

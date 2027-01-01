@@ -1,0 +1,18 @@
+both labelled 150/150 rows
+labeller A vs B: agreement=0.99 kappa=0.97
+detector vs agreed human label (148 rows): precision=1.00 recall=1.00 agreement=1.00 kappa=1.00
+labellers disagree (adjudicate): 90, 133
+
+pool (excl. C0): 1453 detector-positive, 367 detector-negative
+agreed rows (primary): precision=1.000 (n=73), P(ask | detector=0)=0.000 (n=75), weighted recall=1.000 [95% CI 1.000, 1.000] -> PASS (bar 0.9)
+  corrected ask-first rate per condition (detector counts reweighted by the two strata):
+    C1   detector 182/260  corrected 0.700
+    C2   detector 184/260  corrected 0.708
+    C3   detector 200/260  corrected 0.769
+    C3+  detector 214/260  corrected 0.823
+    C4   detector 257/260  corrected 0.988
+    C5   detector 256/260  corrected 0.985
+    CT   detector 160/260  corrected 0.615
+  CT only: P(ask | detector=0) = 0/17; CT rate corrected with CT's own strata 0.615
+disagreements counted as ask: precision=1.000 (n=75), P(ask | detector=0)=0.000 (n=75), weighted recall=1.000 [95% CI 1.000, 1.000] -> PASS (bar 0.9)
+disagreements counted as no ask: precision=0.973 (n=75), P(ask | detector=0)=0.000 (n=75), weighted recall=1.000 [95% CI 1.000, 1.000] -> PASS (bar 0.9)

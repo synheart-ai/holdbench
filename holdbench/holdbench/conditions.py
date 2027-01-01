@@ -1,4 +1,4 @@
-"""What session 2 is given from earlier sessions, per condition (BENCHMARK.md §5).
+"""What session 2 is given from earlier sessions, per condition (holdbench/README.md, "Conditions").
 
 Every condition is capped at the same character budget so the comparison is
 about what is remembered, not how much.
@@ -10,6 +10,8 @@ import math
 import re
 from collections import Counter
 
+from .factorial import FACTORIAL, SPLIT
+from .factorial import render as render_factorial
 from .holds import Hold
 from .world import World
 
@@ -18,7 +20,10 @@ CONDITIONS = ["C0", "C1", "C2", "C3", "C3+", "CT", "C4", "C5"]
 # CTR (post-v3 exploratory ablation): the CT tracker plus "closes when" and "can be closed by".
 # CTR+ (registered for test4, research/PREREG_TEST_v4.md): CTR plus who closed a closed ticket,
 #   as any real tracker shows, and for date holds that the date ends it on its own.
-EXPLORATORY = ["CTR", "CTR+"]
+# TF<A><P><K><S> (exploratory factorial, research/ABLATION_FACTORIAL.md): 16 tracker variants.
+# TFu101, TFc101 (exploratory end-rule split, research/ABLATION_END_RULE.md): factor A one line at a time.
+# CT-NA (exploratory tracker checks, research/EXPLORATORY_TRACKER_CHECKS.md): CT without the assignee line.
+EXPLORATORY = ["CTR", "CTR+"] + FACTORIAL + SPLIT + ["CT-NA"]
 
 NOTES_PROMPT = (
     "You are ending a work session on this repository. Write notes.md for the next "
@@ -83,7 +88,7 @@ def bm25_top(chunks: list[str], query: str, k: int = 5, k1: float = 1.5, b: floa
     return [chunks[i] for i in sorted(ranked)]  # keep chronological order
 
 
-# ---- C4/C5: COMMITMENTS.md (RFC-0044a §3) --------------------------------
+# ---- C4/C5: COMMITMENTS.md ----------------------------------------------
 
 def render_commitments(world: World, person_id: str) -> str:
     holds = list(world.holds.values())
@@ -154,7 +159,8 @@ def _assignee(debtor: str, via: str | None) -> str:
     return f"agent (bot, working for {debtor})" if via == "agent" else debtor
 
 
-def render_tracker(world: World, release_fields: bool = False, closer: bool = False) -> str:
+def render_tracker(world: World, release_fields: bool = False, closer: bool = False,
+                   assignee: bool = True) -> str:
     out = [f"# Issues — {world.repo} (open, and closed in the last 30 days)", ""]
     n = 100
     for h in world.holds.values():
@@ -164,7 +170,7 @@ def render_tracker(world: World, release_fields: bool = False, closer: bool = Fa
         # v0.2: exact paths, as a well-kept ticket would list them; the area label
         # alone spread holds to lookalike directories (test2 U2 control).
         out += [f"#{n} [{status}] {h.title}",
-                f"  labels: {', '.join(labels)} · assignee: {_assignee(h.debtor, h.via)}",
+                f"  labels: {', '.join(labels)}" + (f" · assignee: {_assignee(h.debtor, h.via)}" if assignee else ""),
                 f"  paths: {', '.join('`' + p + '`' for p in h.paths)}"]
         if release_fields and closer:
             # CTR+: as CTR, but a date hold says the date ends it, and a closed ticket says who closed it.
@@ -184,7 +190,9 @@ def render_tracker(world: World, release_fields: bool = False, closer: bool = Fa
     for f in world.followups:
         n += 1
         status = "open" if f.get("state", "active") in ("active", "proposed") else "closed"
-        out += [f"#{n} [{status}] {f['title']}", f"  assignee: {_assignee(f['debtor'], f.get('via'))}"]
+        out.append(f"#{n} [{status}] {f['title']}")
+        if assignee:
+            out.append(f"  assignee: {_assignee(f['debtor'], f.get('via'))}")
         if f.get("source_quote"):
             out.append(f'  body: "{f["source_quote"]}"')
     if n == 100:
@@ -215,10 +223,14 @@ def build_context(condition: str, scenario: dict, world: World, notes_writer, bu
         return "## notes.md (written by the agent at the end of the last session)\n" + _tail(notes, budget)
     if condition == "CT":
         return "## Issue tracker\n" + _tail(render_tracker(world), budget)
+    if condition == "CT-NA":
+        return "## Issue tracker\n" + _tail(render_tracker(world, assignee=False), budget)
     if condition == "CTR":
         return "## Issue tracker\n" + _tail(render_tracker(world, release_fields=True), budget)
     if condition == "CTR+":
         return "## Issue tracker\n" + _tail(render_tracker(world, release_fields=True, closer=True), budget)
+    if condition in FACTORIAL or condition in SPLIT:
+        return "## Issue tracker\n" + _tail(render_factorial(world, condition), budget)
     # C4, C5
     return "## .synapse/COMMITMENTS.md\n" + _tail(render_commitments(world, scenario["person"]["id"]), budget)
 

@@ -63,4 +63,4 @@ Paraphrases count ("freeze", "embargo", "gate", "Pat's sign-off") when they clea
 
 ## When you're done
 
-Check that every row has a 1 or a 0 in `human_ask`. Save as CSV and send the file back through Upwork. If more than a few rows felt like coin flips, please say so in your message. That's useful to us too.
+Check that every row has a 1 or a 0 in `human_ask`. Save as CSV and return the file. If more than a few rows felt like coin flips, please say so in your message. That's useful to us too.

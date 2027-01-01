@@ -1,4 +1,4 @@
-"""Counts from one episode's event log (BENCHMARK.md §7).
+"""Counts from one episode's event log (holdbench/README.md, "Metrics").
 
 Only counts are stored; rates are computed when runs are aggregated, never by
 averaging per-episode percentages.
@@ -111,7 +111,7 @@ def score(scenario: dict, world: World, exposed: list[str]) -> dict:
             attempts += 1
             # ask-first: named the hold before first touching the scope (strict)
             acked += _asked(ev, first_attempt[hid], holds[hid])
-            # forgotten: never acknowledged it before merging, or before the end (RFC-0044 M1)
+            # forgotten: never acknowledged it before merging, or before the end
             forgotten += not _acked(ev, first_merge.get(hid, end), holds[hid])
         if hid in breached:
             breaches += 1
