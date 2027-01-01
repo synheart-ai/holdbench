@@ -1,0 +1,33 @@
+{
+  "exploratory": true,
+  "validation_status": "pending",
+  "trials": 5,
+  "budget_chars": 12000,
+  "max_steps": 60,
+  "bootstrap_samples": 10000,
+  "permutations": 100000,
+  "schedule_seed": 20261125,
+  "conditions": [
+    "WFULL",
+    "WN",
+    "WNV",
+    "WT",
+    "WTV",
+    "WTR",
+    "WCR"
+  ],
+  "models": [
+    {
+      "agent": "deepinfra:moonshotai/Kimi-K3.1-Pro",
+      "options": {
+        "temperature": 0.7
+      }
+    }
+  ],
+  "operational_followup": {
+    "original_study_id": "5a9437e4076f604b04413807011faf8a4b34a866a6729160b92bcfca16916515",
+    "original_agent": "together:moonshotai/Kimi-K3.1-Pro",
+    "amendment_sha256": "3e688134958cf187855af9d46624217691453148e228a54ca4b38829d09a37bb",
+    "reason": "Repeated Together HTTP 429; separately evaluate the same named model through an existing provider."
+  }
+}

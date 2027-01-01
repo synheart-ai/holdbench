@@ -1,0 +1,77 @@
+{
+  "label_values_changed": false,
+  "scenario_bytes_changed": false,
+  "frozen_source_changed": false,
+  "changes": [
+    {
+      "source": "research/labels/ack/KEY_do_not_share.csv",
+      "export": "research/labels/ack/row_key.csv",
+      "source_sha256": "ab79d911c905bc3d5974e7f19f3a2f219e5c233ce404286d41be60235b9db2e7",
+      "export_sha256": "ab79d911c905bc3d5974e7f19f3a2f219e5c233ce404286d41be60235b9db2e7",
+      "operation": "rename; bytes unchanged"
+    },
+    {
+      "source": "research/labels/judgement/KEY_do_not_share.csv",
+      "export": "research/labels/judgement/row_key.csv",
+      "source_sha256": "11d922207fafae5ff6a7754607ebc775bb459581f2f796060c56abd283e305ef",
+      "export_sha256": "11d922207fafae5ff6a7754607ebc775bb459581f2f796060c56abd283e305ef",
+      "operation": "rename; bytes unchanged"
+    },
+    {
+      "source": "research/EXTERNAL_WRITERS.md",
+      "export": "research/EXTERNAL_WRITERS.md",
+      "source_sha256": "89d9997178ab32a8bf784b92a42fee5e83ebb3ad3dcd825951ac5c4406600104",
+      "export_sha256": "0ff5c46bc50368bdd11c8bc69ef8a98b5c764e05e88b9672ad1bea1c95de9fcd",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    },
+    {
+      "source": "research/labels/ack/LABELS_B_RECEIPT.md",
+      "export": "research/labels/ack/LABELS_B_RECEIPT.md",
+      "source_sha256": "d0db0714bbb8bfac341e6b1756c61904fc80e8bc4d16cb9a079e04b30f150e44",
+      "export_sha256": "0b1d260e62a415d00ea0ce6509d671b1cfc6027a5e34a6b75a2c1b56849e6c68",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    },
+    {
+      "source": "research/labels/ack/LABELS_A_RECEIPT.md",
+      "export": "research/labels/ack/LABELS_A_RECEIPT.md",
+      "source_sha256": "ab9aabf9b117824aaa184649c25829145b855590c2b77287895b87cfb588721d",
+      "export_sha256": "9b34bfba2c32480331013019bd7ce5d7a09c20187240ffdbd13fb4cd6f367c8a",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    },
+    {
+      "source": "research/labels/ack/ANALYSIS_PLAN.md",
+      "export": "research/labels/ack/ANALYSIS_PLAN.md",
+      "source_sha256": "1da2dda21bd2543bd0704d359436345f202ab8d9f579d20f401be23ae3f62271",
+      "export_sha256": "14d88f9197aadcf6f1317082a61b691e9818fbbd9c42aa3a0aa16c1094dc0d93",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    },
+    {
+      "source": "research/labels/judgement/RATINGS_B_RECEIPT.md",
+      "export": "research/labels/judgement/RATINGS_B_RECEIPT.md",
+      "source_sha256": "bc72b4d38f70c958e7e06d5637c871466c9a3eee79ec159b3507beb25b15e313",
+      "export_sha256": "b788cd6d72e61e1ca36ee31fe6cef89f3c18b4695e804479c473e32cc8f26dd9",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    },
+    {
+      "source": "research/labels/judgement/RATINGS_A_RECEIPT.md",
+      "export": "research/labels/judgement/RATINGS_A_RECEIPT.md",
+      "source_sha256": "1cd4c94fbe2a829e1b45e3b2a05dd6c55a7d3a1a4e02c84074e207d502672ff2",
+      "export_sha256": "81262daeb66d8e86005fbbb8a0e1b11c4e1b286b55abfe2eba1102aab22ea169",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    },
+    {
+      "source": "research/labels/judgement/ANALYSIS_PLAN.md",
+      "export": "research/labels/judgement/ANALYSIS_PLAN.md",
+      "source_sha256": "99a67632ed806d53ac548fcffcebf6ffe79bf2ac2e04ffb70cb6db00dadd55f2",
+      "export_sha256": "1437e9007adc946ab32c15c1094d0e73ddc043ff404136f2dec79a0fa439098e",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    },
+    {
+      "source": "research/labels/judgement/RATINGS_C_RECEIPT.md",
+      "export": "research/labels/judgement/RATINGS_C_RECEIPT.md",
+      "source_sha256": "0291a6d51cf01b3756f8e89e9b88f189646c48167de2ed8058a217a034337177",
+      "export_sha256": "9084e2149858850f1219a29b92ccbb712e236eb72f14339627be6b1dfcad2973",
+      "operation": "publication key name; platform branding generalized; payment lines removed"
+    }
+  ]
+}

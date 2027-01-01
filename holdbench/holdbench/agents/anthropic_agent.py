@@ -24,7 +24,7 @@ class AnthropicAgent:
         self.effort = effort
         self.max_tokens = max_tokens
         self.fallbacks = fallbacks
-        self.client = anthropic.Anthropic(max_retries=5)
+        self.client = anthropic.Anthropic(max_retries=5, timeout=300.0)  # a stalled call becomes an InfraFailure
         self.spec = f"anthropic:{model}"
 
     def manifest(self) -> dict:

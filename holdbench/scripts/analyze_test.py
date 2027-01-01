@@ -18,7 +18,7 @@ from holdbench import scenario as scen
 def load(run_dir):
     eps = defaultdict(list)  # (scenario, condition) -> counts
     models = set()
-    for d in glob.glob(f"{run_dir}/*/"):
+    for d in sorted(glob.glob(f"{run_dir}/*/")):  # sorted: seed-index pairing must not depend on directory order
         m = json.load(open(d + "manifest.json")); k = json.load(open(d + "counts.json"))
         if k.get("infrastructure_failure"):
             continue

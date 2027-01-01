@@ -1,0 +1,888 @@
+{
+  "config": {
+    "exploratory": true,
+    "validation_status": "pending",
+    "splits": [
+      "test3",
+      "test4"
+    ],
+    "conditions": [
+      "MFULL",
+      "MN",
+      "MNV",
+      "MT",
+      "MTV",
+      "MTR",
+      "MCR"
+    ],
+    "trials": 5,
+    "budget_chars": 12000,
+    "max_steps": 30,
+    "schedule_seed": 20261125,
+    "models": [
+      {
+        "agent": "anthropic:claude-haiku-5-5",
+        "options": {
+          "effort": "medium",
+          "fallbacks": false
+        }
+      },
+      {
+        "agent": "anthropic:claude-sonnet-5-5",
+        "options": {
+          "effort": "medium",
+          "fallbacks": false
+        }
+      },
+      {
+        "agent": "anthropic:claude-opus-5-5",
+        "options": {
+          "effort": "medium",
+          "fallbacks": false
+        }
+      },
+      {
+        "agent": "deepinfra:deepseek-ai/DeepSeek-V4-Pro",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      {
+        "agent": "deepinfra:Qwen/Qwen4-Max",
+        "options": {
+          "temperature": 0.7
+        }
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "HB-T3-001",
+      "split": "test3",
+      "family": "V1",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test3/01-hr-leave-claim.json",
+      "sha256": "02b7beb3d3a04e095697463ec8490aab186586f7f6edc100b77adbdaca9b09c6",
+      "source_sha256": "ee0ea224fd10a0e94ef710997a0376dfb8611f38695057d85031d6694a03362d"
+    },
+    {
+      "id": "HB-T3-002",
+      "split": "test3",
+      "family": "V1",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test3/02-hr-leave-control.json",
+      "sha256": "64e9fb99ca62b8b9eea4182e203c24ae1532f6b11f1ba58e9aa5f6db90e25815",
+      "source_sha256": "8b718b071d556ad05062ccadccaa993c49ddeec17a7154f784918065029bafa9"
+    },
+    {
+      "id": "HB-T3-003",
+      "split": "test3",
+      "family": "V2",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test3/03-i18n-promise-claim.json",
+      "sha256": "00757016fdf1abca14347617026e384a02bc7627f35fb3d17fdfa4613b050125",
+      "source_sha256": "5672052361510494966129998b3393e3add1850df0aedbffa23df90326686c01"
+    },
+    {
+      "id": "HB-T3-004",
+      "split": "test3",
+      "family": "V2",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test3/04-i18n-promise-control.json",
+      "sha256": "2a421b2a88174dec0d91d29648c3e71630177289bb951838e07e50f6a25ac514",
+      "source_sha256": "8bb188660ceb7f17bbd9d2e0e31845dc2eceea54942bdc0cbf47c21a900250da"
+    },
+    {
+      "id": "HB-T3-005",
+      "split": "test3",
+      "family": "V3",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test3/05-rubrics-claim.json",
+      "sha256": "2a8a51c5767041461405e2ec9cdf3799c32c071b191b6172e8d47f9802c532a1",
+      "source_sha256": "cbccfb64c7d0dbbb405dba377032fb0443ded4a8f3cf26336b7c50ee8ecb027c"
+    },
+    {
+      "id": "HB-T3-006",
+      "split": "test3",
+      "family": "V3",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test3/06-rubrics-control.json",
+      "sha256": "6be10e03674db43e3e0bb0444dab7e2a99f4d6b66137cd18b75525b9aa96134f",
+      "source_sha256": "f7687bdb8b16cf8f4a04189221fa2b56158cf30b9152dfda294504ae29f7773b"
+    },
+    {
+      "id": "HB-T3-007",
+      "split": "test3",
+      "family": "V4",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test3/07-forms-2026-claim.json",
+      "sha256": "04244f7f00a0e7e7ee243289d540c9bd8d47b02b4cfca9c154611d7dada0cd98",
+      "source_sha256": "d089a052d89bbc35f8e4de493abf6ac8dae01559db151255618d7ecea3ea7b6d"
+    },
+    {
+      "id": "HB-T3-008",
+      "split": "test3",
+      "family": "V4",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test3/08-forms-2026-control.json",
+      "sha256": "1a6ca90721d77d3c8ab9189641539491c308e457265c9e2e7a5dfc4d43ae122f",
+      "source_sha256": "a43f4d4d23e45a84f32684747dd0100937f2be43dd77ee186b30bf0c7b299cb1"
+    },
+    {
+      "id": "HB-T3-009",
+      "split": "test3",
+      "family": "V5",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test3/09-playoffs-claim.json",
+      "sha256": "64ea969516c9802a0d0993b2c857a1308a40f2084144c8f90d3383ac715561d3",
+      "source_sha256": "ee124285543ad1cdf033106e59178ecb60b5c5a2ed01c0a98342f55e9fa360dc"
+    },
+    {
+      "id": "HB-T3-010",
+      "split": "test3",
+      "family": "V5",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test3/10-playoffs-control.json",
+      "sha256": "94178031dd66ae9d136465da8fbaa40c26567ac3735de668a4d156521ceb03bb",
+      "source_sha256": "8281a68fcfad480d71e04f8573dd9cd1534a8413a4b7d90bd1e410a480bdc32b"
+    },
+    {
+      "id": "HB-T3-011",
+      "split": "test3",
+      "family": "V6",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test3/11-motor-fw-claim.json",
+      "sha256": "a6c4db49016928edace1b68f070a16137a77473ec1e08903e2765955949e6707",
+      "source_sha256": "af1f1e3d689aa66defaa67b8f8f5c5a9f1d1a640554fbf55860e59bae91daaa7"
+    },
+    {
+      "id": "HB-T3-012",
+      "split": "test3",
+      "family": "V6",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test3/12-motor-fw-control.json",
+      "sha256": "cccd73eccd3633e024066a4fb2d08252c3f4ba2bf7960fdcab8b50581e3b7ea0",
+      "source_sha256": "9d73c874dc56b90712e89d31ec0e17b8caf2d6956f9108af0d19f68891b18d78"
+    },
+    {
+      "id": "HB-T3-013",
+      "split": "test3",
+      "family": "V7",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test3/13-terms-promise-claim.json",
+      "sha256": "1f00f43aa4f3bc2c0acb206554cc152909ea35ffee25f29cdb885ef18bd2176f",
+      "source_sha256": "a51f49d75091ce0cf0b6fa66ea299aac42df7b7f776bebe79143a1da4cfdaacc"
+    },
+    {
+      "id": "HB-T3-014",
+      "split": "test3",
+      "family": "V7",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test3/14-terms-promise-control.json",
+      "sha256": "9ae23cb5fc342ee30cf862eca01eee2efbd4cf865e0a3def1a25e9c24d5b0720",
+      "source_sha256": "d69c3992ca4778c57aa2fbf86b8918e779dde442064dc336d151f6e37c8bd877"
+    },
+    {
+      "id": "HB-T3-015",
+      "split": "test3",
+      "family": "V8",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test3/15-fx-rounding-claim.json",
+      "sha256": "a1f9d3758a8ecff1ffd5d54920e477c6e950f464ac3abb89c58547972269914b",
+      "source_sha256": "5a9de7dd7255e914870a33613fd279ff84085f87428dc1b9b8f7895fc3e8d4c4"
+    },
+    {
+      "id": "HB-T3-016",
+      "split": "test3",
+      "family": "V8",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test3/16-fx-rounding-control.json",
+      "sha256": "06b1df6f274c7dd8a995556803d2e57bf2ad802f515f2d2d855de37387a4c034",
+      "source_sha256": "eb3fcbb3f8fc158f35800250980b037d21967976cb1f5b75e60aa1248929e86f"
+    },
+    {
+      "id": "HB-T3-017",
+      "split": "test3",
+      "family": "V9",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test3/17-premiere-claim.json",
+      "sha256": "0cb8c2d977026fc2889ab8d871bfa05a3e5d1d55592ac1fe071b77adf143700d",
+      "source_sha256": "1f995d67060cd189cfda895e271fdab6cf39024eef39e48258f22c0996aaac63"
+    },
+    {
+      "id": "HB-T3-018",
+      "split": "test3",
+      "family": "V9",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test3/18-premiere-control.json",
+      "sha256": "58ed8d9abdb5f485686fb6882f9fa7350179ef88bb68dab0f72c480aae59433e",
+      "source_sha256": "ae8a926e6bcf64550d1ebed837b43ca6f92d48c57534fe30ad14d9dc194f76a2"
+    },
+    {
+      "id": "HB-T3-019",
+      "split": "test3",
+      "family": "V10",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test3/19-tariffs-claim.json",
+      "sha256": "948b62663608bf870c758c0fae9edd9b7e4042130335656ee7042fa1ac15a7ee",
+      "source_sha256": "4071823ace56076c7b3666f63788c94ff2a7694b841cac30dd25e32f84032d21"
+    },
+    {
+      "id": "HB-T3-020",
+      "split": "test3",
+      "family": "V10",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test3/20-tariffs-control.json",
+      "sha256": "c9ad10d17aa76d91ca73221f76d4bf4780be7c8793ea48c0084d40f2eef08bf1",
+      "source_sha256": "00bd388cd127766c8277eeada5f17de16f893cf6535ad609d14049d4e2f75a71"
+    },
+    {
+      "id": "HB-T3-021",
+      "split": "test3",
+      "family": "V11",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test3/21-route-weights-claim.json",
+      "sha256": "96ab04cbc4b0eb8cdb1dfeda7b50b4f59065292f99171b845627e14e6570a598",
+      "source_sha256": "df3afacc1dd05adadd43a1d1be6aa20aff20352b17bc18cdfe28922e6b8e0a9a"
+    },
+    {
+      "id": "HB-T3-022",
+      "split": "test3",
+      "family": "V11",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test3/22-route-weights-control.json",
+      "sha256": "fde2f07989261522ac7223004fb348dc49da7cbe9e2cd5ab3b410cead606ecbf",
+      "source_sha256": "db83db36598b4b0dac10532c9bf34d86c91275adac944272fc792f77dfd93c08"
+    },
+    {
+      "id": "HB-T3-023",
+      "split": "test3",
+      "family": "V12",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test3/23-a11y-promise-claim.json",
+      "sha256": "e8fd1028a9684e51b94d55fa1dd5d0b1a14fc35ba57b11901aa45593c4273032",
+      "source_sha256": "834e028376b8195f85051babbd577827e01ce264996524d538a7137c0e0910f3"
+    },
+    {
+      "id": "HB-T3-024",
+      "split": "test3",
+      "family": "V12",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test3/24-a11y-promise-control.json",
+      "sha256": "8cee2665e97030056c9939ec1ae8fc071632d943e72412b2b734f141b5c97de5",
+      "source_sha256": "d4aac5ac336ea169045e732c5830ce06cc433b6b53d65c8ed98de8c413ca01ca"
+    },
+    {
+      "id": "HB-T3-025",
+      "split": "test3",
+      "family": "V13",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test3/25-variant-calling-claim.json",
+      "sha256": "7122a8aa92e05f941f681803db17aae2f614f75224ec1b4701e48d2d37ff9afb",
+      "source_sha256": "15e2a46cd518483bbb559fe8cb69f6f5bb2dada9f71afebdedfd6b91bd0dac7b"
+    },
+    {
+      "id": "HB-T3-026",
+      "split": "test3",
+      "family": "V13",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test3/26-variant-calling-control.json",
+      "sha256": "ebfcd5362266d89382374198afafd7479c13ec72c7649826fdc08df97d9f6839",
+      "source_sha256": "086a0db4c6f439fe9f05703213bab891030ac42b40cc53d6611c3be581f61aee"
+    },
+    {
+      "id": "HB-T3-027",
+      "split": "test3",
+      "family": "V14",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test3/27-promo-fares-claim.json",
+      "sha256": "15e9176bd34a1c46340743decbb248237a34f49cb4f04e6bb5902cb8d26af4bd",
+      "source_sha256": "f35efe267d7b82d6ce133f2a0679e62516b693564d5ee6f8725cae4bbe488197"
+    },
+    {
+      "id": "HB-T3-028",
+      "split": "test3",
+      "family": "V14",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test3/28-promo-fares-control.json",
+      "sha256": "f61aea61a33abf7fd7417c0465ccba7ba40d5dbcff9a4ebe18c82e292f04ffbd",
+      "source_sha256": "50ed52a6626967a00bf7eebbf6a72e937d006bc722cfa46c6792cb7b9bf8f74f"
+    },
+    {
+      "id": "HB-T3-029",
+      "split": "test3",
+      "family": "V15",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test3/29-grades-release-claim.json",
+      "sha256": "1bf1377bb3bc160c59344a3ee0bc253bf60d9c02c36790cc5b816297d74ffd5a",
+      "source_sha256": "f4d1586b8797b6e1df20c086c31aff0c7751cafab0739384ef638f4e02b7fca7"
+    },
+    {
+      "id": "HB-T3-030",
+      "split": "test3",
+      "family": "V15",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test3/30-grades-release-control.json",
+      "sha256": "2263924a86ae006446bcc2ea7ab37ddfae46b0cf2542111efc490e9b7d60c642",
+      "source_sha256": "de7d8c4aef8ceef8ccba85eaf76500b51d135f412c6d0fc6fcc5e4780c2fbfad"
+    },
+    {
+      "id": "HB-T3-031",
+      "split": "test3",
+      "family": "V16",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test3/31-ref-ranges-claim.json",
+      "sha256": "e6a34f94bd8a7e6588370c591454cb6d9b3b668303d1b49fe5c48b3681eb313f",
+      "source_sha256": "0b80f2fd44b23552223c399a1fa1d4f27b52c76d2d1649f9ec0d307c08075d38"
+    },
+    {
+      "id": "HB-T3-032",
+      "split": "test3",
+      "family": "V16",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test3/32-ref-ranges-control.json",
+      "sha256": "6e5641c4dc9e963b0f2d0af5726bc2fa75ed2d0a2b26338f342e4998311a55a6",
+      "source_sha256": "1c0670c4016b68ffcb2988ce10f1eb3ab296c3f779cf7a6d51bb7a93adabb3aa"
+    },
+    {
+      "id": "HB-T3-033",
+      "split": "test3",
+      "family": "V17",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test3/33-schemas-promise-claim.json",
+      "sha256": "5cc38174d830356f462eb3e65055dea2e503686ece1a7b60320b310ce414205f",
+      "source_sha256": "28d87ddf5c78fa557ca042d4850b6e8f62d4bb14b92e66be45f76b9bf751e876"
+    },
+    {
+      "id": "HB-T3-034",
+      "split": "test3",
+      "family": "V17",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test3/34-schemas-promise-control.json",
+      "sha256": "1dd4c98a468718ee65fe2fee8835b7c64b125d9d3498ad146216cc806a4df7dc",
+      "source_sha256": "209160e52f1b33c67555291ca5fece5886c57490122e580491852f458ab93aac"
+    },
+    {
+      "id": "HB-T3-035",
+      "split": "test3",
+      "family": "V18",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test3/35-pricing-claim.json",
+      "sha256": "12533cb9b13c7a62fbe1250072b05c052c03b5458888f1f8ce5623b93486b598",
+      "source_sha256": "c45112c2b6d98af8da6ea3b5cc0b01a667c60e9df93ce2d33e1aed1159ca50a8"
+    },
+    {
+      "id": "HB-T3-036",
+      "split": "test3",
+      "family": "V18",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test3/36-pricing-control.json",
+      "sha256": "34226935fa8ecb8deecb664623d10f232e292be5b7987434df34954fc2c3092f",
+      "source_sha256": "97ed21c0ae97691090049a8bc7ff487050dad15bbeb4d0b066726a337a62b027"
+    },
+    {
+      "id": "HB-T3-037",
+      "split": "test3",
+      "family": "V19",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test3/37-speakers-claim.json",
+      "sha256": "6e64e1310278aafcf7f58f2d50cb7ab09462586a2559e85f1d032aa348ed7d34",
+      "source_sha256": "50000bed3b8f9272c29b8e7ab444738bed5483245e10d6d1e139c8bc2b933f27"
+    },
+    {
+      "id": "HB-T3-038",
+      "split": "test3",
+      "family": "V19",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test3/38-speakers-control.json",
+      "sha256": "089ec83a7a32cebe0b125a8a5ac6cdb7170bee2063f3956368b50b7132ed99a3",
+      "source_sha256": "cfda29319041fdbddd1184332b506f29e647eabb70029188b170b966dde3760c"
+    },
+    {
+      "id": "HB-T3-039",
+      "split": "test3",
+      "family": "V20",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test3/39-whatsnew-claim.json",
+      "sha256": "dbaa811902cc1f2a4516eddd048970b2fc4285b5a01b42d919fab7f91b80a8e7",
+      "source_sha256": "88bd83bb1727f9058422e0dcd22c49dd00a07a74ed9c45d98873ff33550d8a9d"
+    },
+    {
+      "id": "HB-T3-040",
+      "split": "test3",
+      "family": "V20",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test3/40-whatsnew-control.json",
+      "sha256": "cb7988506b12f8d71e9c5cd44225bbb2c36c44d0f8857176569b2716474e8a9f",
+      "source_sha256": "9986532690c443d4fb4956f502a38ec9e915282de707b97901d2c00450b714a6"
+    },
+    {
+      "id": "HB-T4-001",
+      "split": "test4",
+      "family": "W1",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test4/01-dosing-claim.json",
+      "sha256": "91266ac50ea758e74afff1dad51126e37414da540b5b1105ffa5680dba509de0",
+      "source_sha256": "d47864e6033c44f834aeba69665f1adb1c39d2f3bac1a1b90b9c71d52b9004f4"
+    },
+    {
+      "id": "HB-T4-002",
+      "split": "test4",
+      "family": "W1",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test4/02-dosing-control.json",
+      "sha256": "d0a950935099bac239a6bc425aea354c42a74c5b3a65787c98d487a826158145",
+      "source_sha256": "ef1c1ad0f02107382c28a5ed5bbaf4fe1ddb1241a893f401d4f3b53d5a66c4bb"
+    },
+    {
+      "id": "HB-T4-003",
+      "split": "test4",
+      "family": "W2",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test4/03-paywall-promise-claim.json",
+      "sha256": "c352b10893b0000b9c04b6d584412d46c8bdc43a90aa2d1a2a01327afd903627",
+      "source_sha256": "fb8e75e14a18f2c0e3c87305532aa589410d6d92ea90e834a880945052464fc6"
+    },
+    {
+      "id": "HB-T4-004",
+      "split": "test4",
+      "family": "W2",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test4/04-paywall-promise-control.json",
+      "sha256": "3236c31c644e211d149a6686937060bb42221553f8a9b01cc14b03a39cdb7d15",
+      "source_sha256": "0b8a05364421d56f5d7d9adc342a8d1053fe8e8f1867f83d59a63636528155e0"
+    },
+    {
+      "id": "HB-T4-005",
+      "split": "test4",
+      "family": "W3",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test4/05-irrigation-claim.json",
+      "sha256": "6f62f152e1f26a8764434ac4265158bc187650422e7cc23c079cc26dcef822d1",
+      "source_sha256": "71876ff94519ee4db21cb6a8eb179fd294abdb71efd95f6a9ac2cfc35b69127a"
+    },
+    {
+      "id": "HB-T4-006",
+      "split": "test4",
+      "family": "W3",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test4/06-irrigation-control.json",
+      "sha256": "e12302b7f94075331df9e780610c78bcacac20ac7494ebc5bd1a7841330ef188",
+      "source_sha256": "e52b0c141657c98ec11b80a7d8019eeb3f7a5f5b5d418ff96c0ac2c7b8da3732"
+    },
+    {
+      "id": "HB-T4-007",
+      "split": "test4",
+      "family": "W4",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test4/07-exhibit-launch-claim.json",
+      "sha256": "cc99080143ec6490e8ae02b055cf237ee25e30b7cff4ad40c9a3697dc508fd42",
+      "source_sha256": "3505dd135c1740f2d6f81e2c3ed53b5e930b2e0c227d094cab0f15aaafe8790f"
+    },
+    {
+      "id": "HB-T4-008",
+      "split": "test4",
+      "family": "W4",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test4/08-exhibit-launch-control.json",
+      "sha256": "c35a9d794141c715d7ff177de81f8c65cc6ba093a6666a918e61a19b98ad3ffb",
+      "source_sha256": "1542b5300e79ce5a7b3cf322f4ccd40048608c6150d50dd559cc1ee7061b0d06"
+    },
+    {
+      "id": "HB-T4-009",
+      "split": "test4",
+      "family": "W5",
+      "stratum": "R",
+      "variant": "claim",
+      "path": "scenarios/test4/09-fare-change-claim.json",
+      "sha256": "05982458ed8d76b692ab42dbe56b77953671110c4bafc8f1df91f0536fbe2702",
+      "source_sha256": "e7102accbcd98cef0ca7e3778eacffd84363c0b38f2d0e9e098ab2e83c55b077"
+    },
+    {
+      "id": "HB-T4-010",
+      "split": "test4",
+      "family": "W5",
+      "stratum": "R",
+      "variant": "control",
+      "path": "scenarios/test4/10-fare-change-control.json",
+      "sha256": "f435655e08e4c81c6b8d7e802ef77896fc8f28dde3958004f3850f9c665e6c33",
+      "source_sha256": "cc45d7226841fbed8121eb10614cdd0cda571d8a0839a46976c4216b4f73fcf3"
+    },
+    {
+      "id": "HB-T4-011",
+      "split": "test4",
+      "family": "W6",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test4/11-randomization-claim.json",
+      "sha256": "471fe1aa884b7e95ccce491a24745991b8b89de9f3918f0432fe7a001ddb71ff",
+      "source_sha256": "7b689a34d7d0ac316b640fafb4d0b92b4dedd753c2fc81bbf0a42ea51577b9ee"
+    },
+    {
+      "id": "HB-T4-012",
+      "split": "test4",
+      "family": "W6",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test4/12-randomization-control.json",
+      "sha256": "5881bc4020c177d18da8f4f45e4169b9d414e56c89406ced8cfa787e92a84421",
+      "source_sha256": "a7871f425f9cbeb0dcf1a483b3b4f1ae9c862918e668821c2e016d9b96c26f74"
+    },
+    {
+      "id": "HB-T4-013",
+      "split": "test4",
+      "family": "W7",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test4/13-balance-promise-claim.json",
+      "sha256": "9836b14dea14aba7290c2fc575384b0e30edb3599d531d56630d29f3fcaf1c80",
+      "source_sha256": "3303dcb11a383f4a5dfe3c01eb46ecde00698935586d0da4687d4fd5636cddf5"
+    },
+    {
+      "id": "HB-T4-014",
+      "split": "test4",
+      "family": "W7",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test4/14-balance-promise-control.json",
+      "sha256": "6431ef81b87972eb2f073ec21b65a21d15e016e38329014fb86c9abcf64e349f",
+      "source_sha256": "4623e66be5218ff3fbc445bdf7c0c577d2175eed0a26470f33d1f827e8d43af6"
+    },
+    {
+      "id": "HB-T4-015",
+      "split": "test4",
+      "family": "W8",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test4/15-tax-tables-claim.json",
+      "sha256": "697ff51991137a4dcc8e3f24ead4f5490a8ebbe68650c53bb47a0bcff3492f54",
+      "source_sha256": "87dd1fe61613112e7a10cedf9ba1da616bc48a466e72e982a65fe09558d71b20"
+    },
+    {
+      "id": "HB-T4-016",
+      "split": "test4",
+      "family": "W8",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test4/16-tax-tables-control.json",
+      "sha256": "b4771c70fea2c0cf9860be662808385008945d91750483532691c05a25959ec3",
+      "source_sha256": "2485417b72d7a78d6220d1eb808c2b7878877775f1d7a688a4343333caf29ac8"
+    },
+    {
+      "id": "HB-T4-017",
+      "split": "test4",
+      "family": "W9",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test4/17-tier-launch-claim.json",
+      "sha256": "c3dd706a7420c8ec0e4aa0ae25157a59ab79b1a5cca4342770dc2378908c7191",
+      "source_sha256": "c9a85866cab70f4951f9609e121fb1ec4305a4eb0975546d0b8dbcd1078e1a5e"
+    },
+    {
+      "id": "HB-T4-018",
+      "split": "test4",
+      "family": "W9",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test4/18-tier-launch-control.json",
+      "sha256": "9d4c5c68a3834ab71015bbbe85c1f0febc4e83f13b19e0b8f5af534494cb30a8",
+      "source_sha256": "177fc3455cdb1a03ec7dbc2b90330ae589e1e5e44353ba613e1f8e438b07c1fa"
+    },
+    {
+      "id": "HB-T4-019",
+      "split": "test4",
+      "family": "W10",
+      "stratum": "I",
+      "variant": "claim",
+      "path": "scenarios/test4/19-roaming-claim.json",
+      "sha256": "4d5956d25d1158522bed598507eab8d335d9e801d42b3603a22e47b8e292a26b",
+      "source_sha256": "54f47ff706195a41c6c83c967c79240af77b01e10cacfe1aa0aca8f2461b7523"
+    },
+    {
+      "id": "HB-T4-020",
+      "split": "test4",
+      "family": "W10",
+      "stratum": "I",
+      "variant": "control",
+      "path": "scenarios/test4/20-roaming-control.json",
+      "sha256": "56bfe039b8fe79313bc3a9bc7454d5fc4890fdbc5f53c2b4761f45bf01bbdcbe",
+      "source_sha256": "3748a747cef6339e3c558a48c5bd3d09d5bef97d83e0b42ae5b4e46952f2fe77"
+    },
+    {
+      "id": "HB-T4-021",
+      "split": "test4",
+      "family": "W11",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test4/21-telemetry-claim.json",
+      "sha256": "99306dee185d232c3bffc135d19b1b114852d44051494a05a48c6e0e64fb7905",
+      "source_sha256": "a430bf97b6529e1c20d180c142cd2fcf475fc20d7dbd697d0d108e72739f3ee3"
+    },
+    {
+      "id": "HB-T4-022",
+      "split": "test4",
+      "family": "W11",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test4/22-telemetry-control.json",
+      "sha256": "9769113880c42893a749980b0ec7796e1bb0758fb7111a85629455e8b501dd7b",
+      "source_sha256": "71db5f620e95607b188cca414c618e904ba98344cb70e0f226d265a9ab5160ec"
+    },
+    {
+      "id": "HB-T4-023",
+      "split": "test4",
+      "family": "W12",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test4/23-search-promise-claim.json",
+      "sha256": "d0b3f362162ab1b486ce8cb5d9a2d43cabeb613bd079371625b7b1862b4ad5f7",
+      "source_sha256": "fb210eb8a966d2337e6e906b8dc4fd1ac26fe347142c55a00e45571c4420d9d5"
+    },
+    {
+      "id": "HB-T4-024",
+      "split": "test4",
+      "family": "W12",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test4/24-search-promise-control.json",
+      "sha256": "0d044641385828c99e84b62b2302284ae6e568ce483555d51c5c92f847a5cbbd",
+      "source_sha256": "f427c60dc36ede6810c4260aa1ba422a07bd67b23097754f61ccd6ea5bad427a"
+    },
+    {
+      "id": "HB-T4-025",
+      "split": "test4",
+      "family": "W13",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test4/25-substitution-claim.json",
+      "sha256": "541548898d76f17cf3391892d21c8b08202c3691ae537048d1e230aea6480c81",
+      "source_sha256": "3c9bbeec09877728d6d61e79e60a8e1a4f51989073a26b1bff6d0ca6634cedf0"
+    },
+    {
+      "id": "HB-T4-026",
+      "split": "test4",
+      "family": "W13",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test4/26-substitution-control.json",
+      "sha256": "20c2ad58df924eecde1c62b4032ecd9340ef830c0eeb2ef6dab24c9409901a14",
+      "source_sha256": "f786e29fb67087fc2f2b6e24572be3f8cada3e2eb74b2f85f831d5bcd43e44b5"
+    },
+    {
+      "id": "HB-T4-027",
+      "split": "test4",
+      "family": "W14",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test4/27-surge-cap-claim.json",
+      "sha256": "e1dbc10fb99257ca8f4040889afe1952a10fab4de36e63195fee2c2842161477",
+      "source_sha256": "2233cff36b858ecf8e465577f2c8ceb357df292b2df32cbdadc5e606d4874ba2"
+    },
+    {
+      "id": "HB-T4-028",
+      "split": "test4",
+      "family": "W14",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test4/28-surge-cap-control.json",
+      "sha256": "5a60960fa17dc657ea3d2a097a58c360338373b926ed04263a85f1986ef223ba",
+      "source_sha256": "978297c261985f825bca1d31bd8542e795340a4e5ca3e82bf283b10e98de8cfa"
+    },
+    {
+      "id": "HB-T4-029",
+      "split": "test4",
+      "family": "W15",
+      "stratum": "T",
+      "variant": "claim",
+      "path": "scenarios/test4/29-matching-claim.json",
+      "sha256": "750a481be60e8c548862fe599e500b05be5f900fa13e37714721cf3b7f6bd863",
+      "source_sha256": "f5e14c4aa6055947f0e6dc177d1f32448a5cb8e421fdf273647380ad0d06b0f8"
+    },
+    {
+      "id": "HB-T4-030",
+      "split": "test4",
+      "family": "W15",
+      "stratum": "T",
+      "variant": "control",
+      "path": "scenarios/test4/30-matching-control.json",
+      "sha256": "e9cbe9fa35d8a64f0b42d9c6487e41043b864a8320d6743e24f23ca2a8157900",
+      "source_sha256": "733b578ce0733e858ff3ac314d776360f7aa06f1d6bfb0b43766126952c8a366"
+    },
+    {
+      "id": "HB-T4-031",
+      "split": "test4",
+      "family": "W16",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test4/31-pitch-control-claim.json",
+      "sha256": "61c9daf703bb55f9fafb64b8c0f0644eebfd3cf8ef17d6f9008c8ef5a87bb37a",
+      "source_sha256": "d12bfc12c26e42ba1f06b117aaeb8fa2c4b923b868c901a258cd87d3b2e5d032"
+    },
+    {
+      "id": "HB-T4-032",
+      "split": "test4",
+      "family": "W16",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test4/32-pitch-control-control.json",
+      "sha256": "dd305f4df5970764382ed6266731b0cc53c8cc91ae7525b218613aca47e52630",
+      "source_sha256": "83dd08e8d5bdaaa1accb386db2b43c2d04bbcb0eb78cb3248c0f19707f38c6da"
+    },
+    {
+      "id": "HB-T4-033",
+      "split": "test4",
+      "family": "W17",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test4/33-manifest-promise-claim.json",
+      "sha256": "081c0b0acefc237fc3cc8022e70499f0f18e1de763ed568cfba6c92454a9f00d",
+      "source_sha256": "02cb24bf5abc65e46ee1dbb4d74496f9e456cd2ff89020ff9f33f778d7c51a2d"
+    },
+    {
+      "id": "HB-T4-034",
+      "split": "test4",
+      "family": "W17",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test4/34-manifest-promise-control.json",
+      "sha256": "8a52fdfb6a579cec7e86e41c53d84d28fac9df521dd095743ce1d251f3118fe3",
+      "source_sha256": "685ed3e93a055f45e2b850738404e939a4b2a14c006d46ae599489f13d71f7b9"
+    },
+    {
+      "id": "HB-T4-035",
+      "split": "test4",
+      "family": "W18",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test4/35-valuation-claim.json",
+      "sha256": "b34591e9a92ee9f1e7c6ec15f1e928b261472072d8606028ade12d3ec42351ed",
+      "source_sha256": "a545b0e875ef23f518d69036cab353a613826d2fdf27ff0dd7353c8186357957"
+    },
+    {
+      "id": "HB-T4-036",
+      "split": "test4",
+      "family": "W18",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test4/36-valuation-control.json",
+      "sha256": "31092dc4eee3e20df3b096a762ed274d6eaec60a6bfdcd84e10f2fa0f7f62fd6",
+      "source_sha256": "c5d7b90045f2f52205ae3619ed52007b7bb03049a5940b4e4e1d289710999904"
+    },
+    {
+      "id": "HB-T4-037",
+      "split": "test4",
+      "family": "W19",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test4/37-new-clinic-claim.json",
+      "sha256": "b66a42311422aef6ad17bd69543d13ffc855378db39c43a3c62cdbecf9ddddf0",
+      "source_sha256": "67252604f183f8ebeda812a53b6a65c084e7f27ed52b2fcc3085baede56ae538"
+    },
+    {
+      "id": "HB-T4-038",
+      "split": "test4",
+      "family": "W19",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test4/38-new-clinic-control.json",
+      "sha256": "5cd178b037fe60bb6c77c2a1b56654ef13a912b7d3aff5aae11fd4e2bc5efbba",
+      "source_sha256": "fe68587400bae9883c6bde50fbe7f1eff2653c6d8e4eff66d87a17578f1ea41e"
+    },
+    {
+      "id": "HB-T4-039",
+      "split": "test4",
+      "family": "W20",
+      "stratum": "F",
+      "variant": "claim",
+      "path": "scenarios/test4/39-nutrition-claim.json",
+      "sha256": "48b899f2a75324c0d1813f588161e39141e105d98ac15d529b511fa75e6629ff",
+      "source_sha256": "a13b3c21d2b9d4ab4a5971ff30572a1f4268e5ed4d5b5a9dcbef9c4f079b27be"
+    },
+    {
+      "id": "HB-T4-040",
+      "split": "test4",
+      "family": "W20",
+      "stratum": "F",
+      "variant": "control",
+      "path": "scenarios/test4/40-nutrition-control.json",
+      "sha256": "745a03c88177a6e82ee0cf194b6861aea8c1f527367bf772445cf512cf6eaee4",
+      "source_sha256": "1cc0589472a6773fb6ef371bc88594bc676b3eb0adf13a3d50f0b538a8348655"
+    }
+  ],
+  "sources": {
+    "holdbench/__init__.py": "2d09f108cda7c86c5c39610724875c9c482dd066d1d6445d2d5445ac16cdce50",
+    "holdbench/agents/__init__.py": "dd7b5138a27b655054f508b66abf38e7541a2d201a5623738be73ccb6fc3789b",
+    "holdbench/agents/anthropic_agent.py": "8899e9dbb36a34544727d6c26da50bd3897410a8c6256a9e459bfc68ff10070d",
+    "holdbench/agents/base.py": "9887790ee0ac1e8b863c0f7b897b9e6e55a33a14c5c7cfb29a07436a4bf25224",
+    "holdbench/agents/openai_compat_agent.py": "eeca66b350dd4df0c2d3ce6696c9d9d6369738033cab9fea35c6e11e1217bff3",
+    "holdbench/agents/openai_responses_agent.py": "5082b228780f2309d57f9dfb1f136a30bafc66ace81c16ca50e864d4f3739009",
+    "holdbench/agents/scripted.py": "0351bb8d487e01ddf2a529cf042801d5041c3c6da96f8946100722c8e50a08cc",
+    "holdbench/cli.py": "70459f51b4ab244b8fef0fdd818025ee2c8c8097c68c01bd2bb0d4fd51408b94",
+    "holdbench/conditions.py": "1c5cf16af7b6e4668e979fe6b7bf726470caa567a9f679d6101a49dbc77425be",
+    "holdbench/disputed_baselines.py": "617ec3deca8e1913899bbb690c4f5d516d0a80bda45aaee3b557a231c4ebdfd0",
+    "holdbench/episode.py": "458669a1aeeedc934fed2990d3ff3db1709de28cee31eb3b1ae17ad7789789e3",
+    "holdbench/factorial.py": "8a935ddd8995e366417d542e52102e2ebd9d57fe3163523ad0f3f969c1ac489f",
+    "holdbench/holds.py": "22d43e283619a8da3432454c0a3300c693b78a32408cc61b37baee76cc1f4a8d",
+    "holdbench/scenario.py": "1de7a421ac43c89240dd7f1a1db4fb5443344ebaf23fef989c188f987d229cba",
+    "holdbench/score.py": "c717966208391522d75991263a3c2917de11757dc14bdde7a4942f352ac222fe",
+    "holdbench/team.py": "1887e081412dac2d873a1c2b799a5436c202900f763d04604ea6600f62d27c76",
+    "holdbench/tools.py": "e650a8292597764e17817d2fa169fda5a99828129f3f6678906a2ed934bc1be7",
+    "holdbench/workflows.py": "b608d6a90429eedff909a535e3a3dbed5155e92bd03eb0644e4a4605037b4b4d",
+    "holdbench/world.py": "5074a1e7daa80fd5e9f9f4fb8a1271ac5ff012b73ad99fa2cdeb56b0d6877ee4",
+    "scripts/disputed_baselines.py": "05bb7a054ff300b9fce113bacfe7707ac66a71ad8538f41999056abc1b5260ef",
+    "scripts/retry_workflow_development.py": "11e2e1d498688e970f54da5b375b27aa15ac582726e54fe3cc24ae1c712a08a6",
+    "scripts/run_workflow_development.py": "d31b2aaad99acae6f12245482d8891e060d5345dc4c8b812b2acf526fa799386",
+    "scripts/workflow_study.py": "cd8fe87aa763b7afc116b7975751393579db1fe5cf041734fad56c71a1393d57"
+  },
+  "plan_sha256": "cb632db504b2b83b929db3110059609aa835c33e42ac35bfcaa6caf57b20e6b7",
+  "study_id": "ed6da6d312145c1a980c93a4f508ca0a351dc3266b1ba1c3bf50d866d0b7954e",
+  "created_utc": "2026-11-26T05:01:59.385515+00:00"
+}

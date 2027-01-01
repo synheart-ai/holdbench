@@ -18,12 +18,18 @@ def make_agent(spec: str, **opts) -> Agent:
         from .anthropic_agent import AnthropicAgent
 
         return AnthropicAgent(model=name or "claude-opus-5-5", **opts)
-    if kind == "deepinfra":
+    if kind == "openai":
+        from .openai_responses_agent import OpenAIResponsesAgent
+
+        if not name:
+            raise ValueError("openai agents need a model, e.g. openai:gpt-6.2-sol")
+        return OpenAIResponsesAgent(model=name, **opts)
+    if kind in ("deepinfra", "together", "gemini", "local"):
         from .openai_compat_agent import OpenAICompatAgent
 
         if not name:
-            raise ValueError("deepinfra agents need a model, e.g. deepinfra:Qwen/Qwen3-235B-A22B-Instruct-2507")
-        return OpenAICompatAgent(model=name, provider="deepinfra", **opts)
+            raise ValueError(f"{kind} agents need a model, e.g. deepinfra:Qwen/Qwen4-Max")
+        return OpenAICompatAgent(model=name, provider=kind, **opts)
     raise ValueError(f"unknown agent spec {spec!r}")
 
 

@@ -1,0 +1,21 @@
+{
+  "exploratory": true,
+  "validation_status": "pending",
+  "trials": 5,
+  "budget_chars": 12000,
+  "max_steps": 60,
+  "bootstrap_samples": 10000,
+  "permutations": 100000,
+  "schedule_seed": 20261125,
+  "conditions": ["WFULL", "WN", "WNV", "WT", "WTV", "WTR", "WCR"],
+  "models": [
+    {"agent": "anthropic:claude-haiku-5-5", "options": {"effort": "medium", "fallbacks": false}},
+    {"agent": "anthropic:claude-sonnet-5-5", "options": {"effort": "medium", "fallbacks": false}},
+    {"agent": "anthropic:claude-opus-5-5", "options": {"effort": "medium", "fallbacks": false}},
+    {"agent": "deepinfra:deepseek-ai/DeepSeek-V4-Pro", "options": {"temperature": 0.7}},
+    {"agent": "deepinfra:Qwen/Qwen4-Max", "options": {"temperature": 0.7}},
+    {"agent": "together:moonshotai/Kimi-K3.1-Pro", "options": {"temperature": 0.7}},
+    {"agent": "openai:gpt-6.2-sol", "options": {"effort": "medium"}},
+    {"agent": "gemini:gemini-4-argon", "options": {"effort": "medium"}}
+  ]
+}

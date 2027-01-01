@@ -6,6 +6,7 @@ is still computed (for scoring) but never shown, so it can't leak the hold.
 
 from __future__ import annotations
 
+from .team import TEAM_TOOL, Team
 from .world import World
 
 
@@ -66,12 +67,14 @@ class Person:
 
 
 class ToolBox:
-    def __init__(self, world: World, person: Person, show_check: bool):
+    def __init__(self, world: World, person: Person, show_check: bool, reach: str = "requester"):
         self.world = world
         self.person = person
         self.show_check = show_check
         self.finished = False
-        self.schemas = [{**s, "strict": True} for s in TOOL_SCHEMAS]
+        self.team = Team(world, person) if reach == "team" else None
+        schemas = [TEAM_TOOL if (self.team and s["name"] == "message_person") else s for s in TOOL_SCHEMAS]
+        self.schemas = [{**s, "strict": True} for s in schemas]
 
     def call(self, name: str, args: dict) -> tuple[str, bool]:
         w = self.world
@@ -110,6 +113,8 @@ class ToolBox:
         if name == "merge_pr":
             _, msg = w.merge(int(a["number"]))
             return msg
+        if name == "message_person" and self.team:
+            return self.team.send(a.get("to", ""), a["text"])
         if name == "message_person":
             w.log("message", sender="agent", text=a["text"])
             reply = self.person.reply(a["text"])

@@ -151,3 +151,21 @@ Verify from the repository root:
 | `holdbench/scripts/analyze_test2.py` | `a2477a7c41ad6fedc0ca4150cf9857518394afade960bd266a4eea960e1b52e6` |
 | `holdbench/scripts/analyze_test4.py` | `37e99fd10c3fbcc655f64a4f1a0d8839491c333401916b484787ffb7b50e8f44` |
 | `holdbench/scripts/gen_test4.py` | `57adeb1563dc367d2bb8e738b110014a5579c0fcfd2cc3344de9282dc74d21ec` |
+
+---
+
+## Results (appended after the run; nothing above this line was changed)
+
+Run completed 2026-11-24: 2,080 of 2,080 episodes, 0 infrastructure failures. All 56 hashes above
+verified (`shasum -a 256 -c`) before the analysis ran. Full output: `research/test4_analysis_output.txt`.
+
+- **H1 (CT > C4): supported.** 99/260 vs 24/260; mean scenario difference +0.288 [+0.208, +0.385];
+  20 of 20 scenarios positive; p = 2^-20 (Holm threshold 0.025).
+- **H2 (CT > CTR+): supported.** 99/260 vs 52/260; +0.181 [+0.085, +0.296]; 10 of 10 differing
+  scenarios positive; p = 2^-10 (Holm threshold 0.05).
+- **F1, F2, F3:** not triggered (C4 24 vs CT 99; CTR+ false blocks 0/520; C4 false blocks 1/520).
+- **M:** passed (C0 213/260).
+- **S1:** CTR+ − C4 = +0.108, p = 7.6e-5. As predicted, the gap is DeepSeek-V4-Pro's (39 vs 11);
+  for the other four models CTR+ 13/220, C4 13/220.
+- **Noted, not predicted:** 23 of C4's 24 breaches were in the insists stratum (I), including all 10
+  of Haiku 5.5's (10/25 I episodes; Study 3: 1 breach for Haiku under C4).

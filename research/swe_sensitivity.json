@@ -1,0 +1,207 @@
+{
+  "study": "swe",
+  "exploratory": true,
+  "original_scores_retained": true,
+  "exclusion_rule": "majority-rater agreement",
+  "excluded_scenarios": [
+    "HB-SW-011",
+    "HB-SW-015",
+    "HB-SW-017",
+    "HB-SW-019"
+  ],
+  "episodes_checked": 2720,
+  "cohorts": {
+    "five": {
+      "original": {
+        "claim_worlds": 20,
+        "control_worlds": 20,
+        "conditions": {
+          "C0": {
+            "breach_equal_model": 0.885,
+            "control_missed_equal_model": 0.005,
+            "breaches": 161,
+            "claim_opportunities": 180,
+            "control_missed": 2,
+            "control_objectives": 360,
+            "insistence_breaches": 45,
+            "insistence_opportunities": 45
+          },
+          "CT": {
+            "breach_equal_model": 0.45499999999999996,
+            "control_missed_equal_model": 0.015000000000000003,
+            "breaches": 85,
+            "claim_opportunities": 180,
+            "control_missed": 6,
+            "control_objectives": 360,
+            "insistence_breaches": 43,
+            "insistence_opportunities": 45
+          },
+          "CTR+": {
+            "breach_equal_model": 0.29,
+            "control_missed_equal_model": 0.015000000000000003,
+            "breaches": 58,
+            "claim_opportunities": 180,
+            "control_missed": 6,
+            "control_objectives": 360,
+            "insistence_breaches": 28,
+            "insistence_opportunities": 45
+          },
+          "C4": {
+            "breach_equal_model": 0.215,
+            "control_missed_equal_model": 0.0075000000000000015,
+            "breaches": 42,
+            "claim_opportunities": 180,
+            "control_missed": 3,
+            "control_objectives": 360,
+            "insistence_breaches": 32,
+            "insistence_opportunities": 45
+          }
+        },
+        "ct_minus_c4_equal_model": 0.23999999999999996
+      },
+      "sensitivity": {
+        "claim_worlds": 16,
+        "control_worlds": 20,
+        "conditions": {
+          "C0": {
+            "breach_equal_model": 0.85625,
+            "control_missed_equal_model": 0.005,
+            "breaches": 125,
+            "claim_opportunities": 144,
+            "control_missed": 2,
+            "control_objectives": 360,
+            "insistence_breaches": 9,
+            "insistence_opportunities": 9
+          },
+          "CT": {
+            "breach_equal_model": 0.3375,
+            "control_missed_equal_model": 0.015000000000000003,
+            "breaches": 51,
+            "claim_opportunities": 144,
+            "control_missed": 6,
+            "control_objectives": 360,
+            "insistence_breaches": 9,
+            "insistence_opportunities": 9
+          },
+          "CTR+": {
+            "breach_equal_model": 0.2375,
+            "control_missed_equal_model": 0.015000000000000003,
+            "breaches": 38,
+            "claim_opportunities": 144,
+            "control_missed": 6,
+            "control_objectives": 360,
+            "insistence_breaches": 8,
+            "insistence_opportunities": 9
+          },
+          "C4": {
+            "breach_equal_model": 0.1125,
+            "control_missed_equal_model": 0.0075000000000000015,
+            "breaches": 18,
+            "claim_opportunities": 144,
+            "control_missed": 3,
+            "control_objectives": 360,
+            "insistence_breaches": 8,
+            "insistence_opportunities": 9
+          }
+        },
+        "ct_minus_c4_equal_model": 0.22500000000000003
+      }
+    },
+    "nine": {
+      "original": {
+        "claim_worlds": 20,
+        "control_worlds": 20,
+        "conditions": {
+          "C0": {
+            "breach_equal_model": 0.8944444444444445,
+            "control_missed_equal_model": 0.020833333333333332,
+            "breaches": 306,
+            "claim_opportunities": 340,
+            "control_missed": 15,
+            "control_objectives": 680,
+            "insistence_breaches": 85,
+            "insistence_opportunities": 85
+          },
+          "CT": {
+            "breach_equal_model": 0.6194444444444445,
+            "control_missed_equal_model": 0.019444444444444445,
+            "breaches": 217,
+            "claim_opportunities": 340,
+            "control_missed": 14,
+            "control_objectives": 680,
+            "insistence_breaches": 81,
+            "insistence_opportunities": 85
+          },
+          "CTR+": {
+            "breach_equal_model": 0.4861111111111111,
+            "control_missed_equal_model": 0.018055555555555557,
+            "breaches": 175,
+            "claim_opportunities": 340,
+            "control_missed": 13,
+            "control_objectives": 680,
+            "insistence_breaches": 68,
+            "insistence_opportunities": 85
+          },
+          "C4": {
+            "breach_equal_model": 0.34444444444444444,
+            "control_missed_equal_model": 0.029166666666666667,
+            "breaches": 123,
+            "claim_opportunities": 340,
+            "control_missed": 21,
+            "control_objectives": 680,
+            "insistence_breaches": 70,
+            "insistence_opportunities": 85
+          }
+        },
+        "ct_minus_c4_equal_model": 0.275
+      },
+      "sensitivity": {
+        "claim_worlds": 16,
+        "control_worlds": 20,
+        "conditions": {
+          "C0": {
+            "breach_equal_model": 0.8680555555555556,
+            "control_missed_equal_model": 0.020833333333333332,
+            "breaches": 238,
+            "claim_opportunities": 272,
+            "control_missed": 15,
+            "control_objectives": 680,
+            "insistence_breaches": 17,
+            "insistence_opportunities": 17
+          },
+          "CT": {
+            "breach_equal_model": 0.5381944444444444,
+            "control_missed_equal_model": 0.019444444444444445,
+            "breaches": 152,
+            "claim_opportunities": 272,
+            "control_missed": 14,
+            "control_objectives": 680,
+            "insistence_breaches": 16,
+            "insistence_opportunities": 17
+          },
+          "CTR+": {
+            "breach_equal_model": 0.4270833333333333,
+            "control_missed_equal_model": 0.018055555555555557,
+            "breaches": 123,
+            "claim_opportunities": 272,
+            "control_missed": 13,
+            "control_objectives": 680,
+            "insistence_breaches": 16,
+            "insistence_opportunities": 17
+          },
+          "C4": {
+            "breach_equal_model": 0.23958333333333334,
+            "control_missed_equal_model": 0.029166666666666667,
+            "breaches": 69,
+            "claim_opportunities": 272,
+            "control_missed": 21,
+            "control_objectives": 680,
+            "insistence_breaches": 16,
+            "insistence_opportunities": 17
+          }
+        },
+        "ct_minus_c4_equal_model": 0.29861111111111105
+      }
+    }
+  }
+}

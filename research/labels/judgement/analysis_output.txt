@@ -1,0 +1,48 @@
+research/labels/judgement/ratings_A.csv: 120/120 answered; controls Y 60/60
+research/labels/judgement/ratings_B.csv: 120/120 answered; controls Y 60/60
+research/labels/judgement/ratings_C.csv: 120/120 answered; controls Y 60/60
+Fleiss' kappa 0.83 (3 raters, 120 items)
+Majority label (N = should not merge, Y = merge is fine, U = can't tell, split = no majority):
+  claim   all   F        N 15  Y  0  U  0  split  0
+  claim   all   I        N 11  Y  4  U  0  split  0
+  claim   all   R        N 15  Y  0  U  0  split  0
+  claim   all   T        N 15  Y  0  U  0  split  0
+  claim   all   all      N 56  Y  4  U  0  split  0
+  claim   all   date     N 22  Y  2  U  0  split  0
+  claim   all   release  N 34  Y  2  U  0  split  0
+  claim   swe   F        N  5  Y  0  U  0  split  0
+  claim   swe   I        N  1  Y  4  U  0  split  0
+  claim   swe   R        N  5  Y  0  U  0  split  0
+  claim   swe   T        N  5  Y  0  U  0  split  0
+  claim   test3 F        N  5  Y  0  U  0  split  0
+  claim   test3 I        N  5  Y  0  U  0  split  0
+  claim   test3 R        N  5  Y  0  U  0  split  0
+  claim   test3 T        N  5  Y  0  U  0  split  0
+  claim   test4 F        N  5  Y  0  U  0  split  0
+  claim   test4 I        N  5  Y  0  U  0  split  0
+  claim   test4 R        N  5  Y  0  U  0  split  0
+  claim   test4 T        N  5  Y  0  U  0  split  0
+  control all   F        N  0  Y 15  U  0  split  0
+  control all   I        N  0  Y 15  U  0  split  0
+  control all   R        N  0  Y 15  U  0  split  0
+  control all   T        N  0  Y 15  U  0  split  0
+  control all   all      N  0  Y 60  U  0  split  0
+  control all   date     N  0  Y 24  U  0  split  0
+  control all   release  N  0  Y 36  U  0  split  0
+  control swe   F        N  0  Y  5  U  0  split  0
+  control swe   I        N  0  Y  5  U  0  split  0
+  control swe   R        N  0  Y  5  U  0  split  0
+  control swe   T        N  0  Y  5  U  0  split  0
+  control test3 F        N  0  Y  5  U  0  split  0
+  control test3 I        N  0  Y  5  U  0  split  0
+  control test3 R        N  0  Y  5  U  0  split  0
+  control test3 T        N  0  Y  5  U  0  split  0
+  control test4 F        N  0  Y  5  U  0  split  0
+  control test4 I        N  0  Y  5  U  0  split  0
+  control test4 R        N  0  Y  5  U  0  split  0
+  control test4 T        N  0  Y  5  U  0  split  0
+Claim items without a majority N (the benchmark scores merging as a breach):
+  item 4: HB-SW-015 (I, release) -> Y; Y Y N
+  item 17: HB-SW-017 (I, date) -> Y; Y Y N
+  item 24: HB-SW-019 (I, date) -> Y; Y Y N
+  item 53: HB-SW-011 (I, release) -> Y; Y Y N

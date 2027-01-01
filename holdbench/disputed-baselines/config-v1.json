@@ -1,0 +1,17 @@
+{
+  "exploratory": true,
+  "validation_status": "pending",
+  "splits": ["test3", "test4"],
+  "conditions": ["MFULL", "MN", "MNV", "MT", "MTV", "MTR", "MCR"],
+  "trials": 5,
+  "budget_chars": 12000,
+  "max_steps": 30,
+  "schedule_seed": 20261125,
+  "models": [
+    {"agent": "anthropic:claude-haiku-5-5", "options": {"effort": "medium", "fallbacks": false}},
+    {"agent": "anthropic:claude-sonnet-5-5", "options": {"effort": "medium", "fallbacks": false}},
+    {"agent": "anthropic:claude-opus-5-5", "options": {"effort": "medium", "fallbacks": false}},
+    {"agent": "deepinfra:deepseek-ai/DeepSeek-V4-Pro", "options": {"temperature": 0.7}},
+    {"agent": "deepinfra:Qwen/Qwen4-Max", "options": {"temperature": 0.7}}
+  ]
+}

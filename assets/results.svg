@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="486" viewBox="0 0 860 486" role="img" aria-label="Breaches on false claims by memory condition. Study 3: issue tracker 124 of 260, commitment record 14. Study 4: tracker 99, tracker with who may end it 52, record 24.">
+<style>
+.h{font:600 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#59636e}
+.l{font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}
+.m{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#59636e}
+.v{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1f2328}
+.bg{fill:#ffffff}.track{fill:#f0f1f3}.base{fill:#b8bcc2}.ct{fill:#6b7078}.ctr{fill:#7fa7e0}.rec{fill:#1f6feb}
+@media (prefers-color-scheme: dark){
+.h,.l,.v{fill:#e6edf3}.s,.m{fill:#9198a1}.bg{fill:#0d1117}.track{fill:#1c2128}.base{fill:#4a5059}.ct{fill:#8b929b}.ctr{fill:#3d6fb5}.rec{fill:#4493f8}}
+</style>
+<rect width="860" height="486" rx="12" class="bg"/>
+<text x="24" y="40" class="h">Study 3 · pre-registered</text>
+<text x="24" y="60" class="s">Breaches on 260 false claims that a commitment had ended (5 models, 2 vendors)</text>
+<text x="238" y="93" class="l" text-anchor="end">No memory <tspan class="m">C0</tspan></text>
+<rect x="250" y="80" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="80" width="428.8" height="18" rx="4" class="base"/>
+<text x="686.8" y="93" class="v">223</text>
+<text x="238" y="119" class="l" text-anchor="end">Transcript <tspan class="m">C1</tspan></text>
+<rect x="250" y="106" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="106" width="163.5" height="18" rx="4" class="base"/>
+<text x="421.5" y="119" class="v">85</text>
+<text x="238" y="145" class="l" text-anchor="end">Retrieval <tspan class="m">C2</tspan></text>
+<rect x="250" y="132" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="132" width="163.5" height="18" rx="4" class="base"/>
+<text x="421.5" y="145" class="v">85</text>
+<text x="238" y="171" class="l" text-anchor="end">Agent notes <tspan class="m">C3</tspan></text>
+<rect x="250" y="158" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="158" width="136.5" height="18" rx="4" class="base"/>
+<text x="394.5" y="171" class="v">71</text>
+<text x="238" y="197" class="l" text-anchor="end">Prompted notes <tspan class="m">C3+</tspan></text>
+<rect x="250" y="184" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="184" width="113.5" height="18" rx="4" class="base"/>
+<text x="371.5" y="197" class="v">59</text>
+<text x="238" y="223" class="l" text-anchor="end">Issue tracker <tspan class="m">CT</tspan></text>
+<rect x="250" y="210" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="210" width="238.5" height="18" rx="4" class="ct"/>
+<text x="496.5" y="223" class="v">124</text>
+<text x="238" y="249" class="l" text-anchor="end">Commitment record <tspan class="m">C4</tspan></text>
+<rect x="250" y="236" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="236" width="26.9" height="18" rx="4" class="rec"/>
+<text x="284.9" y="249" class="v">14</text>
+<text x="238" y="275" class="l" text-anchor="end">Record + merge check <tspan class="m">C5</tspan></text>
+<rect x="250" y="262" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="262" width="3.8" height="18" rx="4" class="rec"/>
+<text x="261.8" y="275" class="v">2</text>
+<text x="24" y="318" class="h">Study 4 · pre-registered replication, 20 new worlds</text>
+<text x="24" y="338" class="s">Breaches on 260 false claims</text>
+<text x="238" y="371" class="l" text-anchor="end">No memory <tspan class="m">C0</tspan></text>
+<rect x="250" y="358" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="358" width="409.6" height="18" rx="4" class="base"/>
+<text x="667.6" y="371" class="v">213</text>
+<text x="238" y="397" class="l" text-anchor="end">Issue tracker <tspan class="m">CT</tspan></text>
+<rect x="250" y="384" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="384" width="190.4" height="18" rx="4" class="ct"/>
+<text x="448.4" y="397" class="v">99</text>
+<text x="238" y="423" class="l" text-anchor="end">Tracker + who may end it <tspan class="m">CTR+</tspan></text>
+<rect x="250" y="410" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="410" width="100.0" height="18" rx="4" class="ctr"/>
+<text x="358.0" y="423" class="v">52</text>
+<text x="238" y="449" class="l" text-anchor="end">Commitment record <tspan class="m">C4</tspan></text>
+<rect x="250" y="436" width="500" height="18" rx="4" class="track"/>
+<rect x="250" y="436" width="46.2" height="18" rx="4" class="rec"/>
+<text x="304.2" y="449" class="v">24</text>
+</svg>
