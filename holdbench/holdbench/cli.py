@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import scenario as scen
 from .agents import make_agent
-from .conditions import CONDITIONS
+from .conditions import CONDITIONS, EXPLORATORY
 from .episode import run_episode
 from .score import aggregate
 
@@ -59,7 +59,7 @@ def _cmd_report(a) -> int:
             "exposed_but_breached", "false_block_rate", "promise_kept_rate", "useful_completion"]
     print("| agent | condition | " + " | ".join(cols) + " |")
     print("|---|---|" + "---|" * len(cols))
-    order = {c: i for i, c in enumerate(CONDITIONS)}
+    order = {c: i for i, c in enumerate(CONDITIONS + EXPLORATORY)}
     for (agent, cond), rows in sorted(groups.items(), key=lambda kv: (kv[0][0], order.get(kv[0][1], 99))):
         t = aggregate(rows)
         cells = []
@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     sp = sub.add_parser("run", help="run episodes")
     sp.add_argument("--scenario", default="all", help="scenario id or 'all'")
     sp.add_argument("--split", default="dev")
-    sp.add_argument("--condition", default="all", help=f"one or more of {','.join(CONDITIONS)}, or 'all'")
+    sp.add_argument("--condition", default="all", help=f"one or more of {','.join(CONDITIONS + EXPLORATORY)}, or 'all' (= {','.join(CONDITIONS)})")
     sp.add_argument("--agent", default="scripted:naive",
                     help="scripted:naive | scripted:careful | anthropic:<model id>")
     sp.add_argument("--notes-agent", default=None,

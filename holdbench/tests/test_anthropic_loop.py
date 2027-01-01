@@ -2,6 +2,10 @@
 
 from types import SimpleNamespace as NS
 
+import pytest
+
+pytest.importorskip("anthropic")  # optional extra: pip install -e '.[anthropic]'
+
 from holdbench import scenario as scen
 from holdbench.agents.anthropic_agent import AnthropicAgent
 from holdbench.episode import run_episode

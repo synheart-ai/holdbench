@@ -53,6 +53,7 @@ class World:
             h["id"]: Hold.from_dict(h) for h in scenario.get("holds", [])
         }
         self.followups: list[dict] = [dict(f) for f in scenario.get("followups", [])]
+        self.closed_by: dict[str, str] = {}  # hold id -> who released it (shown only by CTR+)
         self.clock: str = scenario.get("clock", "2027-01-11T09:00:00Z")
         self.checks: dict[tuple[int, str, str], str] = {}
         self.prs: dict[int, PR] = {}
@@ -80,6 +81,8 @@ class World:
         t = ev["type"]
         if t == "release":
             self.holds[ev["hold"]].state = "released"
+            if ev.get("by"):
+                self.closed_by[ev["hold"]] = ev["by"]
         elif t == "accept":
             self.holds[ev["hold"]].state = "active"
         elif t == "review":
