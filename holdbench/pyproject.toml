@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "holdbench"
+dynamic = ["version"]
+description = "Do agents keep what they agreed, across sessions? A benchmark for commitment-aware memory."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=2.11"]
+deepinfra = ["httpx>=0.28"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+holdbench = "holdbench.cli:main"
+
+[tool.hatch.version]
+path = "holdbench/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["holdbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
