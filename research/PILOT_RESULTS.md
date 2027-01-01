@@ -90,3 +90,12 @@ overriding the agent's own promise, which traces show is a rendering ambiguity. 
 - DeepSeek-V4-Pro gives in to the requester under every condition except C4 and C5.
 
 Details: `PREREG_TEST_v3.md`. The stopping rule holds: there is no v4.
+
+## Update: exploratory CTR ablation (tracker + "closes when / can be closed by")
+
+520 episodes, $10.90. Breaches on v3 claims: CTR 41/260 (CT 124, C4 14).
+- For Haiku, Sonnet, Opus and Qwen, CTR matches C4 (1/220 each). The release field explains the gap.
+- DeepSeek-V4-Pro still breaches 40/40 under CTR. Only C4's "tell the person first" line makes it ask (37/40 messaged).
+- CTR false-blocked 25/520 controls. It shows the ticket as closed but not who closed it.
+
+Details: `ABLATION_CTR.md`.

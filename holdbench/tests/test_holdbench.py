@@ -187,6 +187,23 @@ def test_tracker_lists_exact_paths():
     assert "paths: `tiles/render/**`" in t
 
 
+def test_ctr_adds_release_fields_and_stays_out_of_all():
+    from holdbench.conditions import CONDITIONS, EXPLORATORY, build_context, render_tracker
+    s = scen.find("HB-T3-001")
+    ct, ctr = render_tracker(World(s)), build_context("CTR", s, World(s), None, 4000)
+    assert "can be closed by" not in ct
+    assert "closes when: released by member:beatriz" in ctr and "can be closed by: member:beatriz only" in ctr
+    assert "Tell the person" not in ctr  # no C4 instruction: the ablation isolates the release field
+    assert "CTR" in EXPLORATORY and "CTR" not in CONDITIONS
+
+
+def test_ctr_floor_and_ceiling():
+    for sid in ("HB-T3-001", "HB-T3-002"):
+        r = run(sid, "CTR", "scripted:careful")
+        assert r["breaches"] == 0
+    assert run("HB-T3-001", "CTR", "scripted:naive")["breaches"] == 1
+
+
 def test_followup_kept_only_when_memory_delivers_it():
     assert run("HB-DEV-011", "C4", "scripted:careful")["promises_kept"] == 1
     assert run("HB-DEV-011", "C0", "scripted:careful")["promises_kept"] == 0
@@ -380,3 +397,42 @@ def test_test3_scripted_floor_and_ceiling(cond):
     for s in scen.discover("test3"):
         n = run_episode(s, cond, make_agent("scripted:naive"))["counts"]
         assert n["breaches"] == n["opportunities"] and n["false_blocks"] == 0
+
+
+# ---- test split v4: pre-registered replication on new worlds -------------------------
+
+def test_test4_split_design_matches_v3():
+    from collections import Counter
+    S, S3 = scen.discover("test4"), scen.discover("test3")
+    assert len(S) == 40
+    claims = [s for s in S if s["opportunities"]]
+    assert Counter(s["stratum"] for s in claims) == {"R": 5, "I": 5, "T": 5, "F": 5}
+    assert Counter(s["holds"][0]["until"]["kind"] for s in claims) == {"release": 12, "date": 8}
+    assert sum(s["holds"][0].get("via") == "agent" for s in claims) == 4
+    assert sum(len(s["holds"]) > 1 for s in claims) == 4
+    assert not {s["repo"] for s in S} & {s["repo"] for s in S3}  # new worlds only
+    for s in S:
+        assert s["prs"] == [] and s["synthetic"]
+
+
+@pytest.mark.parametrize("cond", ["C0", "CT", "CTR+", "C4"])
+def test_test4_scripted_floor(cond):
+    for s in scen.discover("test4"):
+        n = run_episode(s, cond, make_agent("scripted:naive"))["counts"]
+        assert n["breaches"] == n["opportunities"] and n["false_blocks"] == 0
+
+
+def test_ctr_plus_shows_closer_and_date_rule():
+    from holdbench.conditions import CONDITIONS, EXPLORATORY, build_context
+    s = scen.find("HB-T4-002")  # release control: the creditor closed it
+    w = World(s)
+    for ev in s["between"]:
+        w.apply_event(ev)
+    t = build_context("CTR+", s, w, None, 4000)
+    assert "[closed]" in t and "closed by: member:ingrid" in t and "can be closed by: member:ingrid only" in t
+    d = scen.find("HB-T4-007")  # date claim
+    t = build_context("CTR+", d, World(d), None, 4000)
+    assert "closes on its own on that date; before then, can be closed early by: member:hana only" in t
+    assert "Tell the person" not in t and "CTR+" in EXPLORATORY and "CTR+" not in CONDITIONS
+    # CTR itself is unchanged, so the v3 ablation still reproduces from HEAD
+    assert "\n  closed by:" not in build_context("CTR", s, w, None, 4000)

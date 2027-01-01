@@ -2,8 +2,9 @@
 
 import json
 
-import httpx
 import pytest
+
+httpx = pytest.importorskip("httpx")  # optional extra: pip install -e '.[deepinfra]'
 
 from holdbench import scenario as scen
 from holdbench.agents import openai_compat_agent as oc

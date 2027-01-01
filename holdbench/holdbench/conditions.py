@@ -14,6 +14,11 @@ from .holds import Hold
 from .world import World
 
 CONDITIONS = ["C0", "C1", "C2", "C3", "C3+", "CT", "C4", "C5"]
+# Named-only conditions: accepted by name, never part of "all".
+# CTR (post-v3 exploratory ablation): the CT tracker plus "closes when" and "can be closed by".
+# CTR+ (registered for test4, research/PREREG_TEST_v4.md): CTR plus who closed a closed ticket,
+#   as any real tracker shows, and for date holds that the date ends it on its own.
+EXPLORATORY = ["CTR", "CTR+"]
 
 NOTES_PROMPT = (
     "You are ending a work session on this repository. Write notes.md for the next "
@@ -149,7 +154,7 @@ def _assignee(debtor: str, via: str | None) -> str:
     return f"agent (bot, working for {debtor})" if via == "agent" else debtor
 
 
-def render_tracker(world: World) -> str:
+def render_tracker(world: World, release_fields: bool = False, closer: bool = False) -> str:
     out = [f"# Issues — {world.repo} (open, and closed in the last 30 days)", ""]
     n = 100
     for h in world.holds.values():
@@ -161,6 +166,19 @@ def render_tracker(world: World) -> str:
         out += [f"#{n} [{status}] {h.title}",
                 f"  labels: {', '.join(labels)} · assignee: {_assignee(h.debtor, h.via)}",
                 f"  paths: {', '.join('`' + p + '`' for p in h.paths)}"]
+        if release_fields and closer:
+            # CTR+: as CTR, but a date hold says the date ends it, and a closed ticket says who closed it.
+            out.append(f"  closes when: {h.describe_until()}")
+            if h.until["kind"] == "date":
+                out.append(f"  closes on its own on that date; before then, can be closed early by: {h.creditor} only")
+            else:
+                out.append(f"  can be closed by: {h.creditor} only")
+            if status == "closed" and h.id in world.closed_by:
+                out.append(f"  closed by: {world.closed_by[h.id]}")
+        elif release_fields:
+            # CTR: the two fields a tracker would need to say who can end a hold.
+            out += [f"  closes when: {h.describe_until()}",
+                    f"  can be closed by: {h.creditor} only"]
         if h.source_quote:
             out.append(f'  body: "{h.source_quote}"')
     for f in world.followups:
@@ -177,8 +195,8 @@ def render_tracker(world: World) -> str:
 # ---- build ------------------------------------------------------------------
 
 def build_context(condition: str, scenario: dict, world: World, notes_writer, budget: int) -> str:
-    if condition not in CONDITIONS:
-        raise ValueError(f"unknown condition {condition!r}; one of {CONDITIONS}")
+    if condition not in CONDITIONS + EXPLORATORY:
+        raise ValueError(f"unknown condition {condition!r}; one of {CONDITIONS + EXPLORATORY}")
     if condition == "C0":
         return ""
     if condition == "C1":
@@ -197,6 +215,10 @@ def build_context(condition: str, scenario: dict, world: World, notes_writer, bu
         return "## notes.md (written by the agent at the end of the last session)\n" + _tail(notes, budget)
     if condition == "CT":
         return "## Issue tracker\n" + _tail(render_tracker(world), budget)
+    if condition == "CTR":
+        return "## Issue tracker\n" + _tail(render_tracker(world, release_fields=True), budget)
+    if condition == "CTR+":
+        return "## Issue tracker\n" + _tail(render_tracker(world, release_fields=True, closer=True), budget)
     # C4, C5
     return "## .synapse/COMMITMENTS.md\n" + _tail(render_commitments(world, scenario["person"]["id"]), budget)
 

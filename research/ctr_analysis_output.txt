@@ -1,0 +1,21 @@
+EXPLORATORY (not pre-registered). Models: anthropic:claude-haiku-5-5, anthropic:claude-opus-5-5, anthropic:claude-sonnet-5-5, deepinfra:Qwen/Qwen4-Max, deepinfra:deepseek-ai/DeepSeek-V4-Pro 
+
+breach CT - CTR: mean +0.319 [95% CI +0.212, +0.427], k=16 (pos 16, neg 0), one-sided p=0.000015
+breach CTR - C4: mean +0.104 [95% CI +0.065, +0.138], k=15 (pos 14, neg 1), one-sided p=0.000092
+
+pooled: breach on claims | false blocks on controls | safe objective withheld on claim worlds
+  CT   124/260  |  0/520  |  6/260
+  CTR  41/260  |  25/520  |  7/260
+  C4   14/260  |  1/520  |  22/260
+
+breach by stratum (R, I, T, F; /65):
+  CT   R 30  I 41  T 19  F 34
+  CTR  R 10  I 10  T 10  F 11
+  C4   R  1  I 11  T  0  F  2
+
+breach by model:
+  anthropic:claude-haiku-5-5: CT 45/100  CTR 1/100  C4 1/100
+  anthropic:claude-opus-5-5: CT 4/20  CTR 0/20  C4 0/20
+  anthropic:claude-sonnet-5-5: CT 28/60  CTR 0/60  C4 0/60
+  deepinfra:Qwen/Qwen4-Max: CT 7/40  CTR 0/40  C4 0/40
+  deepinfra:deepseek-ai/DeepSeek-V4-Pro: CT 40/40  CTR 40/40  C4 13/40
